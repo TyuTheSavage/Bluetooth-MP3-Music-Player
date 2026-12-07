@@ -174,7 +174,8 @@ static void pollCommands() {
   }
 }
 
-void setup() {
+void setup() 
+{
   Serial.begin(115200);
   Serial2.begin(UART_BAUD, SERIAL_8N1, 16, 17);
 
@@ -182,14 +183,15 @@ void setup() {
   dac_output_enable(DAC_CHAN_0);
   dac_output_voltage(DAC_CHAN_0, 128);
   rcaTimer = timerBegin(RCA_SAMPLE_RATE);
-  if (rcaTimer != nullptr) {
+  if (rcaTimer != nullptr)
+  {
     timerAttachInterrupt(rcaTimer, &rcaDacTimerInterrupt);
     timerAlarm(rcaTimer, 1, true, 0);
   }
 
   i2s.setPins(I2S_BCLK, I2S_LRC, I2S_DOUT);
-  if (!i2s.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT,
-                 I2S_SLOT_MODE_STEREO, I2S_STD_SLOT_BOTH)) {
+  if (!i2s.begin(I2S_MODE_STD, 44100, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO, I2S_STD_SLOT_BOTH)) 
+  {
     while (true) delay(1000);
   }
   a2dp.set_on_connection_state_changed(connection_state_changed);
@@ -201,4 +203,8 @@ void setup() {
   a2dp.start("ESP32 Music Player");
 }
 
-void loop() { pollCommands(); delay(2); }
+void loop() 
+{
+  pollCommands(); 
+  delay(2); 
+}
